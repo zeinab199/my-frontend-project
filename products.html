@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link href="assets/bootstrap.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <script src="assets/bootstrap.js"></script>
+    <script src="css/main.js"></script>
+    <script src="assets/bootstrap.bundle.js"></script>
+    <script src="assets/popper.min.js"></script>
+    <script src="assets/jquery-3.7.1.min.js"></script>
+    <script>
+        var categories = ['پرینتر ', ' دستگاه کپی ', ' اسکنر', ' تلفن و فکس ','بارکد خوان', ' ماشین تایپ ', ' ویدیو پروژکتور ', ' پلا تر ', ' قطعات و تجهیزات جانبی '];
+
+        var products = [
+            { id: 100, title:'پرینتر تک کاره لیزریhlبرادر',category:'پرینتر', price:21000000,purchase:'افزودن به سبد خرید', image:"200.jpg" ,order:0},
+            { id: 101, title: 'پرینتر چندکاره لیزری hp مدل135w', category: 'پرینتر', price: 9400000, purchase: 'افزودن به سبد خرید', image: "printer1.jpg", order: 0 },
+            { id: 102, title: 'پرینتر چندکاره جوهر افشان کانن', category: 'پرینتر', price: 7100000, purchase: 'افزودن به سبد خرید', image: "printer4.jpg", order: 0 },
+            { id: 103, title: 'پرینتر چندکاره لیزری کانن', category: 'پرینتر', price: 32000000, purchase: 'افزودن به سبد خرید', image: "printer5.jpg", order: 0 },
+            { id: 104, title: 'پرینتر چندکاره جوهر افشان کان ', category: 'پرینتر', price: 21000000, purchase: 'افزودن به سبد خرید', image: "printer6.jpg", order: 0 },
+            { id: 105, title: ' پرینتر تک کاره لیزری اچ پی مدل P2055dn ', category: 'پرینتر', price: 53320000, purchase: 'افزودن به سبد خرید', image: "printer12.jpg", order: 0 },
+            { id: 106, title: ' پرینتر تک کاره لیزری اچ پی مدل M712dn ', category: 'پرینتر', price: 69000000, purchase: 'افزودن به سبد خرید', image: "printer7.jpg", order: 0 },
+            { id: 107, title: 'پرینتر جوهرافشان اپسون مدل L1110', category: 'پرینتر', price: 8800000, purchase: 'افزودن به سبد خرید', image: "printer9.jpg", order: 0 },
+            //{ id: 108, title: 'اسکنر SmartOffice PS3060U پلاس تک', category: 'اسکنر', price: 17000000, purchase: 'مشاهده و خرید', image: "scanner1.jpg", order: 0 },
+            { id: 109, title: 'اسکنر AD120 ای ویژن', category: 'اسکنر', price: 15600000, purchase: 'افزودن به سبد خرید', image: "scanner4.jpg", order: 0 },
+            { id: 110, title: 'اسکنر ای ویژن مدل FB5000', category: 'اسکنر', price: 23500000, purchase: 'افزودن به سبد خرید', image: "scanner3.jpg", order: 0 },
+            { id: 111, title: ' اسکنر AD125 ای ویژن', category: 'اسکنر', price: 20500000, purchase: 'افزودن به سبد خرید', image: "scanner5.jpg", order: 0 },
+            { id: 112, title: 'بارکد خوان سی بن مدل CB-N200', category: 'بارکد خوان', price: 1100000, purchase: 'افزودن به سبد خرید', image: "barcode1.jpg", order: 0},
+            { id: 113, title: ' بارکد خوان سی بن مدل CB-H100 ', category: 'بارکد خوان', price: 1000000, purchase: 'افزودن به سبد خرید', image: "barcode4.jpg", order: 0},
+            { id: 114, title: 'بارکد خوان با سیم اسکار مدل OS-80DBW', category: 'بارکد خوان', price: 1100000, purchase: 'افزودن به سبد خرید', image: "barcode3.jpg", order: 0},
+            { id: 115, title: 'دستگاه فکس لیزری برادر مدل FAX-2840', category: 'فکس', price: 26500000, purchase: 'افزودن به سبد خرید', image: "fax1.jpg", order: 0},            
+            { id: 116, title: 'دستگاه فکس حرارتی پاناسونیک مدل KX-FT501', category: 'فکس', price: 21000000, purchase: 'افزودن به سبد خرید', image: "fax2.jpg", order: 0 },
+            { id: 117, title: 'ماشین تایپ فاسیت مدل T215', category: 'ماشین تایپ', price: 11000000, purchase: 'افزودن به سبد خرید', image: "typemachine1.jpg", order: 0 }
+        ];
+        var basket = [];
+        var total = 0;
+        var quantity = 0;
+        $(document).ready(function () {
+            localStorage.clear();
+            bindCategories();
+            bindProducts();
+            $("#payment").click(function () {
+                localStorage.setItem("basket", JSON.stringify(basket));
+                window.location.href = "payment.html";
+            });
+
+        });
+        function bindCategories() {
+            for (var i = 0; i < categories.length; i++) {
+                //$("#filter-box").append("<div class='form-check'><input type='checkbox' class='form-check-input'/><label class='form-check-label'>" + categories[i] + "</label></div>");
+                $("#filter-box").append("<button class='filter-item' onclick='filterByCategory(\'"+ categories[i] + "'\)>" +
+                    categories[i] + "</button>");
+            }
+        }
+        function bindProducts() {
+            for (var i = 0; i < products.length; i++) {
+                $("#content")
+                    .append("<div class='card mb-3'><img src='images/products/"
+                    + products[i].image +
+                    "'alt='" + products[i].title +
+                    "'/> <div class='card-body'><ul class='list-group list-group-flush'><li>" +
+                    products[i].title + "</ul></li> <ul class='list-group list-group-flush' ><li id='card-price' >" +
+                    products[i].price + " تومان </ul></li><ul class='list-group list-group-flush'><li id='purchase'  onclick='addToBasket(" + products[i].id +")'>" +
+                    products[i].purchase + "</ul></li></div></div>");
+            }
+        }
+        function filterByCategory(categoryName) {
+            document.getElementById("content").innerHTML = "";
+            var counter = 0;
+            console.log(categoryName);
+            for (var i = 0; i < products.length; i++) {
+                if (products[i].category == categoryName) {
+                    counter = counter + 1;
+                    $("#content")
+                        .append("<div class='card mb-3'><img src='images/products/"
+                            + products[i].image +
+                            "'alt='" + products[i].title +
+                            "'/> <div class='card-body'><ul class='list-group list-group-flush'><li>" +
+                        products[i].title + "</ul></li> <ul class='list-group list-group-flush' ><li id='card-price' >" +
+                        products[i].price + " تومان </ul></li><ul class='list-group list-group-flush'><li id='purchase' onclick='addToBasket(" + products[i].id +")'> " +
+                            products[i].purchase + "</ul></li></div></div>");
+                }
+
+            }
+            if (counter == 0) {
+                //alert("کالایی یافت نشد.");
+                $("#message").text("برای این دسته بندی کالایی یافت نشد.").addClass("alert alert-danger");
+
+            }
+        }
+        function addToBasket(id) {
+            $("#basket-result").show(1500);
+           // console.log(id);
+            for (var i = 0; i < products.length; i++) {
+                if (products[i].id == id) {
+                    var count = 0;
+                    for (var j = 0; j < basket.length; j++) {
+                        if (basket[j].id == id) {
+                            basket[j].order = basket[j].order + 1;
+                            count = count + 1;
+                        }
+                    } if (count == 0) {
+                        products[i].order = products[i].order + 1;
+                        basket.push(products[i]);
+                        //add
+
+                    }
+                    //$("#basket-list").append("<li>" + products[i].category + "</li>");
+                }
+            }
+            document.getElementById("basket-list").innerHTML = "";
+            for (var i = 0; i < basket.length; i++) {
+                $("#basket-list").append("<li><span>" + basket[i].title + "(" + basket[i].order + " عدد )" + "</span><button class='btn btn-danger' onclick='remove(" + basket[i].id + ")'> X </button></li>");
+            }
+            if (basket.length > 0) {
+                $(".basket-message").remove();
+            }
+            sum();
+        }
+        function sum() {
+            total = 0;
+            quantity = 0;
+            for (var i = 0; i < basket.length; i++) {
+                total = total + (basket[i].price * basket[i].order);
+                quantity = quantity + basket[i].order;
+            }
+            $("#sum").text(' جمع کل : ' + total + ' تومان  ');
+            $("#quantity").text(' تعداد اقلام : ' + quantity + ' عدد  ');
+        }
+        function remove(id) {
+            //alert(id + "Removed !");
+            var x = basket.findIndex(x => x.id == id);
+            console.log(x);
+            basket.splice(x, 1);
+            document.getElementById("basket-list").innerHTML = "";
+            for (var i = 0; i < basket.length; i++) {
+                $("#basket-list").append("<li><span>" + basket[i].title + "(" + basket[i].order + " عدد )" + "</span><button class='btn btn-danger' onclick='remove(" + basket[i].id + ")'> X </button></li>");
+            }
+            sum();
+        }
+    </script>
+    <style>
+        @media only screen and (max-width: 600px) and (max-height: 768px) {
+            #filter-header{
+                width:100%;
+                height:auto;
+            }
+            #filter-header #filter{
+                width:100%;
+                min-height:500px;
+                float:right;
+            }
+            #filter-header #content{
+                width:100%;
+                min-height:1000px;
+                float:right;
+            }
+        }
+    </style>
+</head>
+<body>      
+    <div id="filter-header">
+        <div id="filter">
+            <div id="filter-box" >
+                <h2 style="direction:rtl;font-family:'B Yekan';font-size:18px; margin:10px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-hdd-stack" viewBox="0 0 16 16">
+                        <path d="M14 10a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1zM2 9a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z" />
+                        <path d="M5 11.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m-2 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M14 3a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM2 2a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" />
+                        <path d="M5 4.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m-2 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0" />
+                    </svg>
+                    دسته بندی :
+                </h2>
+                <hr />
+                <!--<button class="filter-item ">پرینتر</button>-->
+                <!--<div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="printer" value="" />
+                    <label class="form-check-label" for="printer">پرینتر</label>
+                </div>-->
+            </div>
+            <div id="basket">
+
+                <p style="font-family:'B Yekan';font-size:16px;color:#b63737;direction:rtl;margin:10px;text-align:center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-cart4" viewBox="0 0 16 16">
+                        <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l.5 2H5V5zM6 5v2h2V5zm3 0v2h2V5zm3 0v2h1.36l.5-2zm1.11 3H12v2h.61zM11 8H9v2h2zM8 8H6v2h2zM5 8H3.89l.5 2H5zm0 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0" />
+                    </svg>
+                    سبد خرید
+                </p>
+                <hr />
+                <p class="basket-message">سبد خرید شما خالی است.</p>
+                <hr class="basket-message" />
+                <ul id="basket-list">
+                    <!--<li>پرینتر</li>
+                    <li>اسکنر</li>-->
+                </ul>
+                <div id="basket-result">
+                    <span id="sum"></span>
+                    <span id="quantity"></span>
+                    <button class="btn btn-outline-primary" id="payment">نهایی کردن خرید</button>
+                </div>
+            </div>
+        </div>
+        <div id="content">
+            <h2 style="direction:rtl;font-family:'B Yekan';font-size:18px; margin:10px;">ماشین های اداری</h2>
+            <hr />
+            <p id="#message"></p>
+            <!--<div class="card mb-3">
+                <img src="images/products/printer.jpg" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <<h5 class="card-title">Card title</h5>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">پرینتر تک کاره لیزریhlبرادر</li>
+                    <li class="list-group-item" id="card-price">21,900,000 تومان </li>
+                    <li class="list-group-item" id="purchase" >مشاهده و خرید</li>
+                </ul>
+
+            </div>-->
+            <!--<div class="card mb-3 right ml-5">
+                <img src="images/products/printer.jpg" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" style="font-family:'B Yekan';font-size:16px;direction:rtl;color:#000;text-align:center;">پرینتر تک کاره لیزریhlبرادر</li>
+                    <li class="list-group-item" style="font-family:'B Yekan';font-size:18px;color:#0b7dda; text-align:center;">21,900,000 تومان </li>
+                    <li class="list-group-item" style="font-family:'B Yekan';font-size:19px;color:#0b7dda; text-align:center;">مشاهده و خرید</li>
+                </ul>
+            </div>-->
+        </div>
+    </div>
+</body>
+</html>

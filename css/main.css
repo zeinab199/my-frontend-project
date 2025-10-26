@@ -1,0 +1,1447 @@
+﻿@font-face {
+    font-family: 'myYekan';
+    src: url('../assets/fonts/BYekan.ttf');
+    src: url('../assets/fonts/BYekan.woff');
+    font-weight: normal;
+    font-style: normal;
+}
+/*===============================================================================================================================*/
+body {
+    background-color:#fcfcfc;
+    width: 100%;
+    height: auto;
+    margin: 0px auto;
+    font-family: myYekan,"Myriad Pro",Tahoma,Arial, Helvetica, sans-serif;
+    /*font-size: 14px;
+    line-height: 26px;*/
+}
+.right {
+    float: right;
+}
+.left {
+    float: left;
+}
+.ml-5 {
+    margin-left: 10px;
+}
+.m-top {
+    margin: 5px 0px 5px 0px;
+}
+* {
+    font-family: myYekan;
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+}
+input, textarea, button, select {
+    font-family: myYekan;
+}
+.w-12 {
+    width: 75px;
+}
+hr {
+    border:1.5px solid #00566f !important;
+}
+a{
+    text-decoration:none;
+}
+ol, ul {
+    list-style: none;
+}
+ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+img {
+    max-width: 100%;
+}
+/*=========================================================header=============================================================*/
+#top-header {
+    width: 95%;
+    height: 67px;
+    margin:5px auto 0px;
+    background-color: #fcfcfc;
+    cursor: pointer;
+}
+    #top-header .signin-btn {
+        min-width: 124px;
+        height: 36px;
+        font-family: myYekan;
+        font-size: 14px;
+        direction: rtl;
+        border: 0;
+        border-radius: 3px;
+        padding:8px 12px;
+        background-color: #dde1e6;
+        color: #000;
+        float: right;
+    }
+#top-header #logo{
+    display:block;
+    width:300px;
+    height:auto;
+    margin:0 auto;
+}
+    #top-header .header-seperator {
+        height: 1px;
+        width: 438px;
+        max-width: 100%;
+        background-color: #000;
+        margin: 10px auto 0px;
+    }
+    #top-header #search {
+        width: 85%;
+        direction: rtl;
+        float: left;
+    }
+        #top-header #search .form-control {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            border-top-right-radius: 3px !important;
+            border-bottom-right-radius: 3px !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border: 0 !important;
+        }
+            #top-header #search .form-control:focus {
+                outline: none !important;
+                box-shadow: none !important;
+                border: 0 !important;
+            }
+        #top-header #search .btn {
+            border-top-right-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            border-bottom-left-radius: 3px !important;
+            border-top-left-radius: 3px !important;
+            font-size: 13px;
+            font-family: myYekan;
+            outline: none;
+            width: 65px;
+            height: 36px;
+            background-color: rgb(242, 244,245);
+        }
+            #top-header #search .btn:focus {
+                outline: none !important;
+                border: 0 !important;
+            }
+    #top-header #search-text {
+        font-size: 13px;
+        font-family: 'myYekan';
+        height: 36px;
+        font-weight: normal;
+        background-color: rgb(242, 244,245);
+        color: #5978a5;
+    }
+ /*======================================================================middle-header==================================================================*/
+.header-middle {
+    width: 96%;
+    height: 60px;
+    margin: 0px auto;
+    background-color: #fcfcfc;
+    cursor: pointer;
+    direction: rtl;   
+}
+#menu {
+    box-sizing: border-box;
+    width:100%;
+    height:50px;
+    margin:0px;
+    float:right;
+}
+/*.menu-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 0;
+    border:2px solid red;
+}*/
+.menu {
+    width: 100%;
+    height: 45px;
+    font-family: 'myYekan';
+    font-size: 12px;
+    line-height: 10px;
+    position: relative;
+    float: right;
+    direction: rtl;
+    display: flex;
+    background-color: #fcfcfc;
+}
+    .menu a, .menu a:link, .menu a:visited, .menu a:focus, span {
+        color: #222;
+        text-decoration: none;
+    }
+        .menu a:hover {
+            color: #227087;
+            text-decoration: none;
+        }
+    .menu > li {
+        display: block;
+        text-align: right;
+        margin-left: -4px;             
+    }
+        .menu > li > a {
+            padding:15px 18px;
+            display: inline-block;
+            font-family: myYekan;
+            letter-spacing: normal;
+            line-height: 1.25;
+            font-size: 14px;
+            font-weight: 400;
+        }
+            .menu > li:hover > a {
+                color: #337ab7;
+            }
+        .menu > li:hover {
+            background-color: #fff;
+        }
+        .menu > li > .megadrop {
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            list-style: none;
+            top: 56px;
+            right: 0px;
+            width: 900px;
+            min-height: 100%;
+            text-align: right;
+            margin-top: 30px;
+            padding: 0;
+            z-index: 99;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 1px 3px 4px 0 rgba(0,0,0,.1);
+        }
+        .menu > li:hover .megadrop {
+            opacity: 1;
+            visibility: visible;
+            margin-top:0px;
+            float: right;
+           direction: rtl;
+        }
+    .menu ul li:hover:after {
+        color: #227087;
+    }
+    .menu .col {
+        width: 14.1%;
+        float: right;
+        color: white;
+        margin: 0 0 0 2.2%;
+    }
+        .menu .col ul {
+            padding: 0;
+            margin: 0;
+        }
+            .menu .col ul li {
+                padding: 0;
+                list-style: none;
+                font-size: 11px;
+            }
+        .menu .col h3 {
+            color: #222;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'myYekan';
+            padding: 10px 0;
+            margin: 5px 0 5px 0;
+            text-align: center;
+        }
+        .menu .col ul li a {
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 15px;
+            display: block;
+            padding: 0 0 15px 0;
+            color: #666;
+            background-color: #fcfcfc;
+            text-align: center;
+            direction: rtl;
+            font-family: 'myYekan';
+        }
+            .menu .col ul li a:hover {
+                color: #111;
+                text-decoration: underline;
+            }
+    .menu > li > ul li ul, .menu li > ul li, .menu > li > .megadrop, .menu > li > ul, .menu > li {
+        transition: all 0.2s ease-in-out;
+        -moz-transition: all 0.2s ease-in-out;
+        -webkit-transition: all 0.2s ease-in-out;
+        -ms-transition: all 0.2s ease-in-out;
+        -o-transition: all 0.2s ease-in-out;
+    }
+/*#easy-signup {
+    box-sizing: border-box;
+    width: 32%;
+    height: 50px;
+    float: left;
+    margin: 0 20px 0 7px;
+}*/
+.header-middle #easy-signup ul {
+    margin: 0;
+    padding: 0;
+}
+.header-middle .social-buttons li .easy-access {
+    display: block;
+    background-color: #0089cf;
+    height: 40px;
+    width: 40px;
+    border-radius: 100%;
+    font-size: 20px;
+    line-height: 40px;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s;
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    float: left;
+    margin: 0px 8px;
+}
+.header-middle ul.social-buttons li .easy-access:hover,
+.header-middle ul.social-buttons li .easy-access:focus,
+.header-middle ul.social-buttons li .easy-access:active {
+    background-color: #73bdf5;
+}
+.remove {
+    background-color: red;
+    border-radius: 50%;
+    padding: 3px 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+.submenu {
+    position: relative;
+}
+    .submenu #shopping-cart {
+        display: none;
+    }
+    .submenu:hover #shopping-cart {
+        display: block;
+        position: absolute;
+        right:200px;
+        top:10%;
+        z-index: 1;
+        background-color: white;
+        padding: 20px;
+        min-height: 400px;
+        min-width: 300px;
+        margin-top:40px;
+    }
+.header-middle #modal-title {
+    font-family: 'myYekan';
+    font-size: 15px;
+}
+.header-middle #forget {
+    display: block;
+    color: #d31a00;
+    font-family: 'myYekan';
+    font-size: 13px;
+    float: right;
+    direction: rtl;
+    margin: 0 1px 2px 1px;
+}
+.header-middle #modal-message {
+    margin-top:10px;
+}
+.header-middle #exampleModal {
+    font-family: 'myYekan';
+    font-size: 15px;
+    direction: rtl;
+}
+.header-middle .modal-content {
+    border-radius: 0 !important;
+}
+.header-middle .modal-body p {
+    font-family: myYekan;
+    font-size: 14px;
+    text-align: right;
+}
+.header-middle .modal-body .form-label {
+    font-family: myYekan;
+    font-size: 14px;
+    direction: rtl;
+    width: 100%;
+    text-align:right;
+}
+.header-middle .input {
+    width:100%;
+    height: 48px;
+    margin: 10px auto;
+    direction: rtl;
+    font-size: 14px;
+    background: #FFFFFF;
+    border: 1px solid #8E9CB2 !important;
+    border-radius: 4px !important;
+}
+ .header-middle .form-control:focus {
+    outline: none !important;
+    border: 2px solid blue !important;
+    box-shadow: none !important;
+    color: #495057;
+}
+.header-middle .modal-header {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    background-color: #0089cf;
+    direction: rtl;
+}
+.header-middle .modal-but {
+    padding:7px;
+    color: #fff;
+    font-family: 'myYekan';
+    font-size: 14px;
+    float: right;
+    direction: rtl;
+    margin: 0px 3px;
+    text-align:center !important;
+}
+/*============================================================== CONTAINER===================================================*/
+#container {
+    width:95%;
+    min-height: 420px;
+    margin:10px auto;
+    cursor: pointer;
+    direction: rtl;
+}
+/*#slideshow {
+    box-sizing: border-box;
+    width: 64%;
+    height: 400px;
+    float: right;
+    margin: 0px 30px 0px 10px;
+    cursor: pointer;
+}*/
+    #slideshow img {
+        display: block;
+        width: auto;
+        height: 380px;
+    }
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    width: 1rem !important;
+}
+.carousel-control-prev, .carousel-control-next {
+    left:5px !important;
+    width:1%;
+}
+.carousel-control-next {
+    right:5px !important;
+    }
+    /*#banner {
+        box-sizing: border-box;
+        width: 30%;
+        height: 400px;
+        float: left;
+        margin: 0px 10px 0px 30px;
+        cursor: pointer;
+    }*/
+    #banner .ads {
+        width: 100%;
+        height: auto;
+        margin: 0px auto 40px auto;
+        position: relative;
+    }
+    #banner .ads:hover a{
+        display:block;
+    }
+        #banner .ads img {
+            display: block;
+            width: 100%;
+            height: 170px;
+            cursor: pointer;
+        }
+ #banner .ads a {
+    position: absolute;
+    bottom: 0;
+    text-decoration: none;
+    color: #fff;
+    width: 100%;
+    text-align: center;
+    padding: 7px 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+}
+/*=============================================================category==================================================*/
+.bg-light-gray{
+    background-color:#eee;
+}
+.bg-dark-gray {
+    background-color: #222;
+}
+#category{
+    width:95%;
+    margin:0px auto;
+}
+#category-item {
+    float:right;
+    border: 0;
+    width: 10%;
+    height: 38px;
+    background-color: #ecedf0;
+    color: #333;
+    font-family: 'myYekan';
+    font-size: 14px;
+    text-align: center;
+    margin:0 50px 0 0;
+    padding-top: 10px;
+    direction: rtl;
+    font-weight: normal;
+    line-height: 19px;
+    position: relative;
+}
+    #category .category-item {
+        margin: 0 0 15px;
+        right: 0;
+    }
+    #category .category-item .category-link {
+        display:block;
+        position:relative;
+        max-width:400px;
+        margin:0 auto;
+    }
+        #category .category-item .category-link .category-hover {
+            background: #bbe7ff;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: all ease 0.5s;
+            -webkit-transition: all ease 0.5s;
+            -moz-transition: all ease 0.5s;
+        }
+        #category .category-item .category-link .category-hover:hover {
+           opacity:1;
+        }
+            #category .category-item .category-link .category-hover .category-hover-content {
+                position:absolute;
+                width:100%;
+                height:20px;
+                font-size:20px;
+                text-align:center;
+                top:45%;
+                margin-top:-12px;
+                color:#fff;
+            }
+                #category .category-item .category-link .category-hover .category-hover-content i {
+                    margin-top: -12px;
+                }
+                #category .category-item .category-link .category-hover .category-hover-content .btn-text {
+                    font-family: myYekan;
+                    color: #fff;
+                    font-size: 17px;
+
+                }
+        #category .category-item .category-caption {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 25px;
+            background-color: #f7f7f7;
+            border-radius: 3px;
+        }
+@media only screen and (max-width: 768px) {
+    #category .category-item {
+        margin: 0 0 30px;
+    }
+}
+#category .category-item .category-caption h4 {
+    font-size: 16px;
+    color: #666;
+    font-weight: bold;
+    text-transform: none;
+    margin: 10px 0 15px;
+}
+    #category .category-item .category-caption h4:hover {
+        color: #d31a00;
+        cursor:pointer;
+    }
+#category .category-item .category-caption p {
+    color: #666;
+    font-size: 13px;
+    font-weight:normal;
+    margin: 10px;
+}
+    #category .category-item .category-caption p:hover {
+        color: #d31a00;
+        cursor: pointer;
+    }
+ /*=============================================================PRODUCT-refer==================================================*/
+#printer {
+    width: 95%;
+    min-height: 350px;
+    margin: 20px auto 10px;
+    direction: rtl;
+}
+    #printer h3 {
+        border: 0;
+        width:9%;
+        height: 38px;
+        background-color: #ecedf0;
+        color: #333;
+        font-family: 'myYekan';
+        font-size: 14px;
+        text-align: center;
+        margin: 0 14px 0 0;
+        padding-top: 10px;
+        direction: rtl;
+        font-weight: normal;
+        line-height: 19px;
+        position: relative;
+    }
+.product-box {
+    background-color: #fff;
+    border-radius: 3px;
+    /*box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.2);*/
+    /*box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);*/
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* اجازه می‌ده کارت‌ها ارتفاع یکسان داشته باشن */
+    border:1px solid #eee;
+}
+    .product-box img {
+        width:100%;
+        height: 150px;
+        object-fit: contain;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+    .product-box h5 {
+        margin-top:20px;
+        font-family: myYekan;
+        font-weight:normal;
+        font-size: 14px;
+        color: #444;
+        text-align: center;
+    }
+        .product-box h5:hover {
+            color: #0089cf;
+            cursor:pointer;
+        }
+        .product-box .price {
+            text-align: center;
+            /*color: #28a745;*/
+            font-weight: 600;
+            margin:10px 0;
+            color: #001770;
+            font-size: 15px;
+        }
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    border-radius:3px;
+    transition: all 0.3s ease;
+}
+    .btn-primary:hover {
+        background-color: #0056b3;
+        transform: scale(1.05);
+    }
+.carousel-item {
+    padding: 0px;
+    overflow: hidden;
+}
+.carousel-prev,
+.carousel-next {
+    width: 35px;
+    height: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    /*background-color: rgba(0, 0, 0, 0.3);*/
+    background-color: #ecedf0;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+    .carousel-prev:hover,
+    .carousel-next:hover{
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+.carousel-pre-icon,
+.carousel-nex-icon{
+    width:10px;
+    height: 18px;
+    filter: invert(1);
+}
+ .carousel-prev{
+    left:-5px;
+}
+.carousel-next{
+    right: 5px;
+}
+.product-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+    .product-box:hover img {
+        transform: scale(1.05);
+    }
+/*=======================================================copy==========================================================*/
+#copy {
+    width: 95%;
+    min-height: 300px;
+    margin: 20px auto 10px;
+    direction: rtl;
+}
+    #copy h3 {
+        border: 0;
+        width:15%;
+        height: 38px;
+        background-color: #ecedf0;
+        color: #333;
+        font-family: 'myYekan';
+        font-size: 14px;
+        text-align: center;
+        margin: 0 14px 0 0;
+        padding-top: 10px;
+    }  
+/*======================================================aside-client=====================================================================*/
+        aside.clients img {
+            margin: 50px auto;
+            opacity:0.5;
+        }
+aside.clients img:hover {
+    opacity:1;
+}
+/*==================================================================socialicons=======================================================*/
+#social {
+    width:100%;
+    min-height: 110px;
+    margin: 0px auto;
+    background-color: rgb(35, 47, 62);
+}
+    #social ul.social-buttons li a {
+        display: block;
+        text-align: center;
+        background-color: rgb(35, 47, 62);
+        height: 40px;
+        width: 40px;
+        margin: 30px 1px;
+        border-radius: 100%;
+        font-size: 20px;
+        line-height: 40px;
+        color: white;
+        outline: none;
+        float: left;
+        -webkit-transition: all 0.3s;
+        -moz-transition: all 0.3s;
+        transition: all 0.3s;
+    }
+        #social ul.social-buttons li a:hover,
+        #social ul.social-buttons li a:focus,
+        #social ul.social-buttons li a:active {
+            background-color: #0089cf;
+        }
+
+i.fa.fa-send::before {
+    font-size: 17px;
+}
+    #social p{
+        font-family:myYekan;
+        font-size:15px;
+        margin:17px 40px;
+        color:#fff;
+        direction:rtl;
+    }
+    #social #submit-form {
+        width: 100%;
+        height:55px;
+        margin-top:25px;
+        direction: rtl;
+        float: left;
+    }
+#social #submit-form .form-control {
+border-radius:0 !important;
+
+}
+     #social #submit-form .form-control:focus {
+            outline:none !important;
+            box-shadow: none !important;
+            border:0 !important;
+        }
+    #social #submit-form .btn {
+        border-radius:0 !important;
+        font-size:16px;
+        font-family: myYekan;
+        outline: none;
+        width:100px;
+        height:55px;
+    }
+#social #email-input {
+    font-size: 15px;
+    font-family: 'myYekan';
+    color: #666;
+    font-weight: normal;
+}  
+/*=========================================================product-filter=====================================================*/
+    #filter-header {
+        margin: 0px auto;
+        width: 100%;
+        height: auto;
+    }
+#filter {
+    border-radius: 5px;
+    width: 20%;
+    min-height: 500px;
+    float: right;
+    box-sizing: border-box;
+}
+    #filter #filter-box {
+        width: 100%;
+        height: 550px;
+        border: 2px solid #eee;
+        border-radius: 5px;
+        margin: 0px auto;
+        box-shadow: 0 0 6px 0 rgba(0,0,0,.15);
+        direction: rtl;
+    }
+    #filter #basket {
+        width: 100%;
+        min-height: 600px;
+        border: 2px solid #eee;
+        border-radius: 5px;
+        margin: 10px auto;
+        direction: rtl;
+        box-shadow: 0 0 6px 0 rgba(0,0,0,.15);
+    }
+        #filter #basket .basket-message {
+            font-family: 'myYekan';
+            font-size: 16px;
+            direction: rtl;
+            margin: 10px;
+            text-align: center;
+            color: #b63737;
+        }
+        #filter #basket #basket-list {
+            padding: 0;
+            margin: 10px 20px;
+            direction: rtl;
+        }
+            #filter #basket #basket-list button {
+                width: 20px;
+                height: 20px;
+                font-size: 10px;
+                margin-right: 5px;
+                text-align: center;
+                padding: 0;
+                display: inline-block;
+            }
+            #filter #basket #basket-list li {
+                font-size: 14px;
+                color: #000;
+                font-family: 'myYekan';
+                margin: 10px auto;
+                list-style: none;
+                border-bottom: 3px solid #eee;
+                padding-bottom: 6px;
+            }
+#basket #basket-result {
+    display: none;
+}
+#filter-header #filter #basket #sum, #quantity {
+    font-family: 'myYekan';
+    font-size: 17px;
+    color: #000;
+    text-align: center;
+    direction: rtl;
+    display: block;
+    margin: 10px auto;
+}
+#filter #basket #payment {
+    font-family: 'myYekan';
+    display: block;
+    margin: 30px auto;
+}
+#content {
+    border: 2px solid #eee;
+    border-radius: 5px;
+    width: 79%;
+    min-height: 1000px;
+    float: left;
+    box-sizing: border-box;
+}
+    #content .card {
+        width: 14rem;
+        margin-left: 10px;
+        margin-right: 10px;
+        float: right;
+        margin: 20px;
+    }
+        #content .card img {
+            display: block;
+            width: 70%;
+            height: 90px;
+            margin: 10px auto;
+        }
+        #content .card ul li {
+            font-family: 'myYekan';
+            font-size: 14px;
+            direction: rtl;
+            color: #000;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        #content .card #card-price {
+            font-family: 'myYekan';
+            font-size: 15px;
+            color: #001770;
+            text-align: center;
+        }
+        #content .card #purchase {
+            font-family: 'myYekan';
+            font-size: 16px;
+            color: #0b7dda;
+            text-align: center;
+            cursor: pointer;
+        }
+#filter-box {
+    border: 2px solid #eee;
+    border-radius: 10px;
+    width: 100%;
+    min-height: 500px;
+    margin: 10px auto;
+}
+.filter-item {
+    direction: rtl;
+    float: right;
+    display: block;
+    border: none;
+    background-color: #eee;
+    color: #808080;
+    width: 90%;
+    height: 30px;
+    border-radius: 5px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 200ms all ease-in;
+    font-size: 15px;
+}
+    .filter-item:hover {
+        background-color: #efdabb;
+    }
+/*#filter-box .form-check input {
+            direction: rtl;
+            float: right;
+            font-size: 16px;
+            margin: 10px
+        }
+#filter-header #filter .form-check label {
+    float: right;
+    direction: rtl;
+    margin: 4px;
+    font-family: 'B Yekan';
+    font-size: 16px;
+    cursor:pointer;
+}*/
+/*===============================================================LOGIN & SIGN UP==============================================*/
+.signup-message {
+    font-size: 13px;
+    font-family: 'myYekan';
+    color: red;
+    direction: rtl;
+    margin: 0 10px;
+    text-align: right;
+}
+#log-container {
+    width: 100%;
+    height: 700px;
+    background-color: #f8f9fa !important;
+    overflow: hidden;
+    position: relative;
+}
+    #log-container .log-wrapper {
+        min-height:510px;
+        margin: 100px;
+        padding:0;
+        direction: rtl;
+        background-color: #fff;
+        border: 1px solid #dee2e6 !important;
+        border-radius:10px;
+    }
+    #log-container label.mr {
+        direction: rtl;
+        font-family: 'myYekan';
+        cursor: pointer;
+        font-size: 15px;
+        color: #000;
+        margin: 8px 20px 2px 0;
+        padding:0;
+    }
+    #log-container .input {
+        width: 95%;
+        height: 48px;
+        margin: 10px 15px;
+        direction: rtl;
+        font-size: 14px;
+        background: #FFFFFF;
+        border: 1px solid #8E9CB2 !important;
+        border-radius: 4px !important;
+    }
+    #log-container .form-control:focus {
+        outline: none !important;
+        border: 2px solid blue !important;
+        box-shadow: none !important;
+        color: #495057;
+    }
+#log-container a {
+    text-decoration: none;
+    direction:rtl;
+    float: right;
+    color: #a19999;
+    font-family: 'myYekan';
+    font-size: 13px;
+    margin:0px 20px 20px 20px;
+}
+    #log-container a:hover {
+        color: #d31a00;
+    }
+    #log-container .toggle-area {
+        width: 100%;
+        display: flex; /* لیبل‌ها در کنار هم */
+        margin-bottom: 10px;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    #log-container .switch-label {
+        flex: 1;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        /*background: #f7f9ff;*/
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+ #log-container .switch-label.left {
+            border-top-right-radius:9px;
+            border-top-left-radius: 0;
+        }
+#log-container .switch-label.right {
+    border-top-left-radius:9px;
+    border-top-right-radius: 0;
+}
+#toggle {
+    display: none;
+}
+/* پنل‌ها را روی هم قرار بده */
+#log-container .log-wrapper .panels {
+    position: relative;
+    height: 400px;
+}
+#log-container .panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+/* وقتی تیک فعال نیست، پنل ورود نمایش داده می‌شود */
+#log-container #toggle:not(:checked) ~ .panels .signin {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+/* وقتی تیک فعال است، پنل ثبت‌نام نمایش داده می‌شود */
+#log-container #toggle:checked ~ .panels .signup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+/* تغییر رنگ label فعال */
+#log-container #toggle:not(:checked) ~ .toggle-area label.left {
+    background: linear-gradient(90deg,#6ea0ff,#8bb8ff);
+    color: #fff;
+}
+#log-container #toggle:checked ~ .toggle-area label.right {
+    background: linear-gradient(90deg,#6ea0ff,#8bb8ff);
+    color: #fff;
+}
+ /*=======================================================CONTACT===========================================================================*/
+   #map iframe {
+        width:100%;
+        height:405px;
+        margin: 10px auto;
+    }
+#contact {
+    width: 95%;
+    min-height: 350px;
+    margin:10px auto 30px;
+}
+#direct-contact {
+    width: 100%;
+    height: 420px;
+    margin: 10px auto;
+}
+    #direct-contact h1 {
+        font-size: 17px;
+        font-weight: 500;
+        color: #141414;
+        direction: rtl;
+        margin: 10px 20px;
+    }
+    #direct-contact p {
+        color: #54595f;
+        direction: rtl;
+        font-size: 14px;
+        font-family: 'myYekan';
+        font-weight: normal;
+        margin:15px 20px;
+    }
+    #direct-contact h2 {
+        color: #54595f;
+        margin: 15px 20px;
+        font-size: 14px;
+        direction: rtl;
+        font-family: 'myYekan';
+        font-weight: normal;
+    }
+    #direct-contact .input {
+        width: 30%;
+        height: 48px;
+        margin: 10px 10px;
+        direction: rtl;
+        font-size: 14px;
+        background: #fff;
+        border-radius: 4px !important;
+    }
+    #direct-contact .form-control:focus {
+        outline: none !important;
+        border: 2px solid blue !important;
+        box-shadow: none !important;
+        color: #495057;
+    }
+    #direct-contact textarea {
+        resize: vertical;
+        height: 140px;
+    }
+    #direct-contact #message {
+        border-radius: 4px;
+        background-color: #fff;
+        width: 95%;
+        margin: 10px 10px;
+        padding: 10px 8px;
+        direction: rtl;
+        color: #000;
+        float: right;
+        font-size: 14px;
+    }
+       #direct-contact #loaders {
+            text-align: center;
+        }
+        #direct-contact #loaders #spinner {
+                width: 150px;
+                margin: 0 auto;
+                display: none;
+            }
+/*====================================================FORGET-PASSWORD===========================================================*/
+#forget-password {
+    width:100%;
+    height: 700px;
+    background-color: #f8f9fa !important;
+    overflow: hidden;
+    position: relative;
+}
+    #forget-password .wrapper {
+        min-height: 510px;
+        margin: 100px;
+        padding:0px;
+        direction: rtl;
+        background-color: #fff;
+        border: 1px solid #dee2e6 !important;
+        border-radius: 10px;
+    }
+    #forget-password label {
+        direction: rtl;
+        font-family: 'myYekan';
+        cursor: pointer;
+        font-size: 15px;
+        color: #000;
+        margin: 8px 20px 2px 0;
+    }
+    #forget-password .input {
+        width: 95%;
+        height: 48px;
+        margin: 10px 15px;
+        direction: rtl;
+        font-size: 14px;
+        background: #FFFFFF;
+        border: 1px solid #8E9CB2 !important;
+        border-radius: 4px !important;
+    }
+    #forget-password .form-control:focus {
+        outline: none !important;
+        border: 2px solid blue !important;
+        box-shadow: none !important;
+        color: #495057;
+    }
+    #forget-password .label-area {
+        background:#8bb8ff;
+        color: #fff;
+        margin:0px auto 10px;
+        font-size:15px;
+        padding:10px;
+        text-align:center;
+        border-top-right-radius:9px;
+    }
+    #forget-password a {
+        text-decoration: none;
+        direction: rtl;
+        float: right;
+        color: #a19999;
+        font-family: 'myYekan';
+        font-size: 13px;
+        margin:20px 20px 0px 0;
+    }
+        #forget-password a:hover {
+            color: #e85858;
+            color: #d31a00;
+        }
+
+/*============================================================footer===========================================================================*/
+footer #footer{
+    direction:rtl;
+    margin:20px 0px;
+}
+footer #footer ul li a{
+    text-decoration:none;
+    font-family:myYekan;
+    font-size:14px;
+    color:#444;
+    direction:rtl;
+    display:inline-block;
+}
+footer #footer .f_list li a:hover {
+    color: #5e2ced;
+}
+    /*footer #footer .f_list li a:visited {
+        color: #917cc1;
+    }*/
+    footer #footer .f_list li {
+        margin-bottom: 11px;
+    }
+        footer #footer .f_list li:last-child {
+            /*margin-bottom:0;*/
+        }
+    footer #footer .f-title {
+        color: #000;
+        border-bottom: 2px solid #0089cf;
+        margin-bottom: 8px;
+        padding-bottom: 10px;
+        display: inline-block;
+    }
+.f_600 {
+    font-weight: 500;
+}
+.f_size_18 {
+    font-size: 17px;
+    font-family: 'myYekan';
+}
+footer #footer #about{
+    text-align:justify;
+    font-size:14px;
+    margin:0 10px;
+       color:#444;
+}
+footer #footer #contact-footer {
+    text-align: center;
+    font-size: 14px;
+    margin: 0 10px;
+    color: #444;
+}
+#footer-bottom {
+    background-color: rgb(35, 47, 62);
+    color: #fff;
+    padding-top: 16px;
+    font-size: 17px;
+    font-family: myYekan;
+}
+/**********************************************************whatsapp-float***********************************************************/
+.wa-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 60px;
+    height: 60px;
+    background: #25Df73;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+    text-decoration: none;
+}
+
+    .wa-float:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.28);
+        text-decoration: none;
+        color: #fff !important;
+    }
+
+    .wa-float,
+    .wa-float:visited,
+    .wa-float:focus,
+    .wa-float:active {
+        text-decoration: none !important;
+        color: white !important;
+        outline: none; /* حذف خط حاشیه فوکوس پیش‌فرض */
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25); /* یا هر سایه‌ای که دلت می‌خواد */
+    }
+
+        .wa-float .wa-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ff5b5b;
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+/* انیمیشن حرکت بالا و پایین دکمه */
+@keyframes floatUpDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+/* انیمیشن لرزش یا تکان آیکون */
+@keyframes iconShake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+/* انیمیشن برای دکمه */
+.wa-float {
+    animation: floatUpDown 2s ease-in-out infinite;
+}
+    /* انیمیشن برای آیکون داخل دکمه */
+    .wa-float i {
+        animation: iconShake 0.6s ease-in-out infinite;
+        display: inline-block; /* مطمئن بشیم آیکون قابلیت transform داره */
+    }
+@keyframes floatUpDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes iconShake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+.wa-float {
+    animation: floatUpDown 2s ease-in-out infinite;
+    transition: box-shadow 0.3s ease; /* برای تغییر نرم سایه */
+}
+
+    .wa-float i {
+        animation: iconShake 0.6s ease-in-out infinite;
+        display: inline-block;
+    }
+    .wa-float:hover {
+        animation-play-state: paused;
+        box-shadow: 0 0 0 5px rgba(37, 211, 102, 0.4), /* حلقه داخلی: سبز واتساپ */
+        0 0 0 6px rgba(168, 240, 200, 0.3), /* حلقه دوم: سبز روشن‌تر */
+        0 0 0 10px rgba(255, 255, 255, 0.2); /* حلقه بیرونی: سفید نیمه‌شفاف */
+        transition: box-shadow 0.3s ease;
+    }
+        .wa-float:hover i {
+            animation-play-state: paused; /* توقف تکان خوردن آیکون */
+        }
+
+/* واکنش‌گرایی: در موبایل کوچکتر کن */
+@media (max-width: 480px) {
+    .wa-float {
+        width: 56px;
+        height: 56px;
+        right: 16px;
+        bottom: 16px;
+    }
+}
+/**********************************************************footer End***********************************************************/
+@media screen and (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+    #menu{
+        display:none;
+    }
+    #banner {
+        display: none;
+    }
+    #category-item {
+        font-size: 13px;
+        width:28%;
+        margin-right:23px;
+    }
+    #social{
+        min-height:60px;
+    }
+    #social ul.social-buttons li a {
+        height:25px;
+        width:25px;
+        font-size: 18px;
+        line-height:30px;
+        margin:13px 5px;
+    }
+    i.fa.fa-send::before {
+        font-size:15px;
+    }
+    #social p {
+        font-size:16px;
+        display:none;
+    }
+    #social #submit-form {
+        width: 100%;
+        height: 35px;
+        margin:10px 0;
+        direction: rtl;
+    }
+        #social #submit-form .btn {
+            font-size:13px;
+            width:50px;
+            height: 35px;
+        }
+    #social #email-input {
+        font-size: 12px;
+    } 
+}

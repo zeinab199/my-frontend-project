@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>useraccount</title>
+    <link href="assets/bootstrap.css" rel="stylesheet" />
+    <script src="assets/jquery-3.7.1.min.js"></script>
+    <style>
+        #user-account {
+            direction: rtl;
+            margin: 20px;
+            width: 90%;
+            height: 100px;
+            float: right;
+        }
+
+            #user-account h1 {
+                font-family: '2  Baran';
+                font-size: 30px;
+                color: #758fc4;
+            }
+    </style>
+    <script>
+        $(document).ready(function () {
+            checkIsLogined();
+            checkIsSignup();
+        });
+
+        function checkIsLogined() {
+            var email = localStorage.getItem("email");
+            if (email != null && email.length > 5) {
+                var gender = localStorage.getItem("gender");
+                if (gender == "M") {
+                    $("#profile").text("آقای " + localStorage.getItem("fullName")).toString();
+                } else if (true) {
+                    $("#profile").text("خانم " + localStorage.getItem("fullName") + "خوش آمدید.   ").toString();
+
+                }
+
+            } else {
+                window.location.href = "error403.html";
+            }
+        }
+        function checkIsSignup() {
+            var email = localStorage.getItem("email");
+            var email = localStorage.getItem("password");
+            var email = localStorage.getItem("confirm");
+            var email = localStorage.getItem("name");
+            var email = localStorage.getItem("phone");
+            if (true) {
+                //$("#profile").text("خانم " + localStorage.getItem("fullName") + "خوش آمدید.   ").toString();
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="user-account">
+        <h1> حساب کاربری </h1>
+        <p id="profile"></p>
+    </div>
+</body>
+</html>

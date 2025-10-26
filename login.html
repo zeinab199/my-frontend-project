@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="fa-IR" xml:lang="fa-IR">
+<head>
+    <title>ثبت نام|فروشگاه آنلاین ماشین های اداری آریا</title>
+    <meta charset="utf-8" />
+    <meta name="keywords" content="officemachine,printer,scanner,copy,دستگاه کپی,ماشین های اداری" />
+    <meta name="description" content="فروشگاه‌آنلاین‌ماشین‌های‌اداری‌آریاجهت‌تامین‌و‌ارائه‌کلیه‌دستگاه‌های‌اداری‌ازجمله‌پرینتر،‌اسکنر،‌فکس‌مطابق‌بانیاز‌و‌خواسته‌مشتری" />
+    <meta name="author" content="Zeinab Abidi" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link href="assets/bootstrap.css" rel="stylesheet" />
+    <link href="assets/fonts/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <script src="assets/bootstrap.js"></script>
+    <script src="assets/bootstrap.bundle.js"></script>
+    <script src="assets/popper.min.js"></script>
+    <script src="assets/jquery-3.7.1.min.js"></script>
+    <script>
+        var users = [
+            { id: 101, username: 'zizi', firstName: 'zeinab', lastName: 'Abidi', email: 'zeinababidi@gmail.com', password: '123', gender: 'female', age: 24, phoneNumber: '0910111111', isActive: true },
+            { id: 102, username: 'fatemeh', firstName: 'fatemeh', lastName: 'Abidi', email: 'zahraabidi@gmail.com', password: '456', gender: 'female', age: 24, phoneNumber: '0910222222', isActive: true },
+            { id: 103, username: 'zahra', firstName: 'zahra', lastName: 'Abidi', email: 'fatemehabidi@gmail.com', password: '789', gender: 'female', age: 24, phoneNumber: '0910333333', isActive: true }
+
+        ];
+    </script>
+    <script>
+        var userSignup = [
+            { id: 10, name: 'zeinab Abidi', email: 'zeinababidi@gmail.com', password: '123', confirm: '123', phonenumber: '0910111111', isActive: true },
+            { id: 11, name: 'zahra Abidi', email: 'zeinababidi@gmail.com', password: '123456', confirm: '123456', phonenumber: '0910111111', isActive: true },
+            { id: 12, name: 'fatemeh Abidi', email: 'zeinababidi@gmail.com', password: '123789', confirm: '123789', phonenumber: '0910000000', isActive: true }
+        ];
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#btn-login").click(function () {
+                login();
+
+            });
+            $("#sign").click(function () {
+                signup();
+            });
+        });
+        function login() {
+            document.getElementById("message").innerHTML = "";
+            //alert("ok");
+            //1.read data from dom
+            var email = $("#email-login").val();
+            var password = $("#password").val();
+            $("#message").html("").removeClass();
+            //2.validation
+            if (email.length > 0 && password.length > 0) {
+                var exist = false;
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].email == email) {
+                        exist = true;
+                        if (users[i].password == password) {
+                            //go ot useraccount
+                            localStorage.setItem("email", email);
+                            localStorage.setItem("gender", users[i].gender);
+                            localStorage.setItem("fullName", users[i].firstName + " " + users[i].lastName);
+                            localStorage.setItem("phoneNumber", users[i].phoneNumber);
+                            window.location.href = "useraccount.html";
+                        } else {
+                            $("#message").text("رمز عبور یا شناسه کاربری نادرست است.").addClass("alert alert-primary");
+                        }
+                    }
+                } if (exist == false) {
+                    $("#message").text("کاربر مورد نظر یافت نشد.").addClass("alert alert-primary");
+                }
+            }
+        }
+    </script>
+    <script>
+        function signup() {
+            // var email = localStorage.getItem("email").toString;
+            // var fullName = localStorage.getItem("fullName").toString;
+            // var phoneNumber = localStorage.getItem("phoneNumber").toString;
+            //// $(".signup-message").html("").removeClass();
+
+            // if (email.length > 0 && fullName.length > 0 && phoneNumber.length > 0) {
+            //     if (email == email && fullName == fullName & phoneNumber == phoneNumber) {
+            //         window.location.href = "useraccount.html";
+            //     }
+            // } else {
+            //     $(".signup-message").text(" پر کردن این فیلد اجباری است. ");
+            // }
+            // document.getElementsByClassName(".signup-message").innerHTML = "";
+            var email = $("#email-address").val();
+            var password = $("#password-signup").val();
+            //var confirmPassword = $("#confirm-password").val();
+            var name = $("#name").val();
+            //var phoneNumber = $("#telephone-number").val();
+            // $(".signup-message").html("").removeClass();
+            if (email.length > 0 && password.length > 0 && name.length > 0) {
+                for (var i = 0; i < userSignup.length; i++) {
+                    if (userSignup[i].email == email && userSignup[i].password == password && userSignup[i].name == name) {
+                        localStorage.setItem("email", email);
+                        localStorage.setItem("password", userSignup[i].password);
+                        //localStorage.setItem("confirm", userSignup[i].confirm);
+                        localStorage.setItem("name", userSignup[i].name);
+                        //localStorage.setItem("phone", userSignup[i].phonenumber);
+                        window.location.href = "useraccount.html";
+                    }
+                }
+            } else {
+                $(".signup-message").text(" پر کردن این فیلد اجباری است ");
+            }
+        }
+    </script>  
+</head>
+<body>
+    <div id="log-container">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-7 col-sm-8 col-8 d-block mx-auto log-wrapper">
+                    <input type="checkbox" id="toggle" />
+                    <div class="toggle-area">
+                        <label for="toggle" class="switch-label left">ورود</label>
+                        <label for="toggle" class="switch-label right">ثبت‌ نام</label>
+                    </div>
+                    <div class="panels">
+                        <div class="panel signin" tabindex="0">
+                            <div class="input-group">
+                                <label class="form-label right mr">ایمیل</label>
+                                <input type="text" class="form-control input" id="email-login" autocomplete="username" required />
+                                <label class="form-label right mr">رمز عبور</label>
+                                <input type="password" class="form-control input" id="password" autocomplete="current-password" required />
+                                <p id="message"></p>
+                            </div>
+                            <a href="forgetpassword.html" target="_self">رمز عبور خود را فراموش کرده اید؟</a>
+                            <button class="btn btn-primary col-11 d-block mx-auto mt-4 ml-5 mb-4" id="btn-login">ورود</button>
+                        </div>
+                        <div class="panel signup" tabindex="0">
+                            <div class="input-group">
+                                <label class="form-label right mr col-lg-12">  نام*</label>
+                                <input type="text" class="form-control input" id="name" autocomplete="name" required />
+                                <p class="signup-message"></p>
+                                <label class="form-label right mr col-lg-12"> آدرس ایمیل*</label>
+                                <input type="text" class="form-control input" id="email-address" autocomplete="email" required />
+                                <p class="signup-message"></p>
+                                <label class="form-label right mr col-lg-12">رمز عبور* </label>
+                                <input type="password" class="form-control input" id="password-signup" autocomplete="new-password" required />
+                                <p class="signup-message"></p>
+                            </div>
+                            <button class="btn btn-primary col-11 d-block mx-auto mt-4 ml-5" id="sign">ثبت نام</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+

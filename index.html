@@ -1,0 +1,1531 @@
+﻿<!DOCTYPE html>
+<html lang="fa-IR" xml:lang="fa-IR">
+<head>
+    <title>ماشین های اداری آریا</title>
+    <meta charset="utf-8" />
+    <meta name="keywords" content="officemachine,printer,scanner,copy,دستگاه کپی,ماشین های اداری" />
+    <meta name="description" content="فروشگاه‌آنلاین‌ماشین‌های‌اداری‌آریاجهت‌تامین‌و‌ارائه‌کلیه‌دستگاه‌های‌اداری‌ازجمله‌پرینتر،‌اسکنر،‌فکس‌مطابق‌بانیاز‌و‌خواسته‌مشتری" />
+    <meta name="author" content="Zeinab Abidi" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link href="assets/bootstrap.css" rel="stylesheet" />
+    <link href="assets/fonts/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <script src="assets/bootstrap.js"></script>
+    <script src="assets/bootstrap.bundle.js"></script>
+    <script src="assets/popper.min.js"></script>
+    <script src="assets/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var time = 6000;
+            var timeReset = time;
+
+            setInterval(function () {
+                time = time - 1000;
+                var $activeItem = $(".slider-pr > .item.active");
+                var $nextItem = $activeItem.next();
+                var $prevItem = $activeItem.prev();
+
+                function nextSlide() {
+                    $activeItem.removeClass("active");
+                    $nextItem.addClass("active");
+                    setNav();
+                    time = timeReset;
+                }
+                function prevSlide() {
+                    $activeItem.removeClass("active");
+                    $prevItem.addClass("active");
+                    setNav();
+                    time = timeReset;
+                }
+                if ($(".slider-pr > .item").last().hasClass("active")) {
+                    $nextItem = $(".slider-pr > .item").first();
+                }
+                if (time <= 0) {
+                    nextSlide();
+                }
+            }, 1000);
+
+            // Build Slider Navigation
+            $(".slider-pr > .item").each(function (i) {
+                $(this).attr("data-id", i);
+                $(".slider-nav").append('<a href="#" data-id="' + i + '"></a>');
+            });
+
+            $('.slider-nav > a[data-id="' + $('.slider-pr > .item.active').attr("data-id") + '"]').addClass('active');
+
+            function setNav() {
+                $('.slider-nav > a').removeClass('active');
+                $('.slider-nav > a[data-id="' + $('.slider-pr > .item.active').attr("data-id") + '"]').addClass('active');
+            }
+
+            $(".slider-nav > a").on("click", function (e) {
+                e.preventDefault();
+                $(".slider-nav > a").removeClass("active");
+                $(".slider .item.active").removeClass("active");
+                $('.slider-nav > a[data-id="' + $(this).attr("data-id") + '"]').addClass('active')
+                $('.slider .item[data-id="' + $(this).attr("data-id") + '"]').addClass("active");
+                time = timeReset;
+            });
+            $(".slider-control").on("click", function () {
+                var $activeItem = $(".slider-pr > .item.active");
+                var $nextItem = $activeItem.next();
+                var $prevItem = $activeItem.prev();
+                if ($(this).hasClass('prev')) {
+                    if ($('.slider-pr > .item').first().hasClass('active')) {
+                        $(".slider-pr > .item").first().removeClass("active");
+                        $(".slider-nav > a").first().removeClass("active");
+                        $('.slider-pr > .item').last().addClass('active');
+                        $('.slider-nav > a').last().addClass('active');
+                    }
+                    else {
+                        $activeItem.removeClass('active');
+                        $('.slider-nav > a').removeClass('active');
+                        $prevItem.addClass('active');
+                        $('.slider-nav a[data-id="' + $prevItem.attr("data-id") + '"]').addClass("active");
+                    }
+                }
+                if ($(this).hasClass('next')) {
+                    if ($('.slider-pr > .item').last().hasClass('active')) {
+                        $(".slider-pr > .item").last().removeClass("active");
+                        $(".slider-nav > a").last().removeClass("active");
+                        $('.slider-pr > .item').first().addClass('active');
+                        $('.slider-nav > a').first().addClass('active');
+                    }
+                    else {
+                        $activeItem.removeClass('active');
+                        $('.slider-nav > a').removeClass('active');
+                        $nextItem.addClass('active');
+                        $('.slider-nav a[data-id="' + $nextItem.attr("data-id") + '"]').addClass("active");
+                    }
+                }
+                time = timeReset;
+            });
+
+        });    
+    </script>
+    <script>
+        var users = [
+            { id: 101, username: 'zizi', firstName: 'zeinab', lastName: 'Abidi', email: 'zeinababidi@gmail.com', password: '123', gender: 'female', age: 24, phoneNumber: '0910111111', isActive: true },
+            { id: 102, username: 'fatemeh', firstName: 'fatemeh', lastName: 'Abidi', email: 'zahraabidi@gmail.com', password: '456', gender: 'female', age: 24, phoneNumber: '0910222222', isActive: true },
+            { id: 103, username: 'zahra', firstName: 'zahra', lastName: 'Abidi', email: 'fatemehabidi@gmail.com', password: '789', gender: 'female', age: 24, phoneNumber: '0910333333', isActive: true }
+
+        ];
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#save-changes").click(function () {
+                login();
+            });
+        });
+        function login() {
+            document.getElementById("modal-message").innerHTML = "";
+            //alert("ok");
+            //1.read data from dom
+            var email = $("#modal-email").val();
+            var password = $("#modal-password").val();
+            $("#modal-message").html("").removeClass();
+            //2.validation
+            if (email.length > 0 && password.length > 0) {
+                var exist = false;
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].email == email) {
+                        exist = true;
+                        if (users[i].password == password) {
+                            //go ot useraccount
+                            localStorage.setItem("email", email);
+                            localStorage.setItem("gender", users[i].gender);
+                            localStorage.setItem("fullName", users[i].firstName + " " + users[i].lastName);
+                            window.location.href = "useraccount.html";
+                        } else {
+                            $("#modal-message").text("رمز عبور یا شناسه کاربری نادرست است.").addClass("alert alert-primary");
+                        }
+                    }
+                } if (exist == false) {
+                    $("#modal-message").text("کاربر مورد نظر یافت نشد.").addClass("alert alert-primary");
+                }
+
+            }
+        }
+    </script>
+    <script>
+        var printers = [
+            { id: 100, title: '', category: 'پرینتر', price: 21000000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 101, title: '  ', category: 'پرینتر', price: 9400000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 102, title: '', category: 'پرینتر', price: 7100000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 103, title: '', category: 'پرینتر', price: 32000000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 104, title: '', category: 'پرینتر', price: 21000000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 105, title: '', category: 'اسکنر', price: 21000000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 106, title: '', category: 'اسکنر', price: 21000000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true },
+            { id: 107, title: '', category: 'اسکنر', price: 21000000, purchase: 'مشاهده و خرید', image: ".jpg", isActive: true }
+        ];
+    </script>
+</head>
+<body>
+    <div id="top-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4 col-4">
+                    <form class="d-flex right" action="#" role="search" id="search">
+                        <input class="form-control me-2 " type="search" placeholder="جستجوی محصول مورد نظر..." aria-label="Search" id="search-text">
+                        <button class="btn" type="submit" id="search-button"><i class="fa fa-search"></i></button>
+                    </form>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-4">
+                    <a href="index.html">
+                        <img src="images/logo/logo.jpg" alt="ماشین های اداری" id="logo" title="ماشین های اداری آریا" />
+                    </a>
+                    <div class="header-seperator"></div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-4">
+                      <a href="login.html" target="_blank" class="signin-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-in-left" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M10 3.5a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 1 1 0v2A1.5 1.5 0 0 1 9.5 14h-8A1.5 1.5 0 0 1 0 12.5v-9A1.5 1.5 0 0 1 1.5 2h8A1.5 1.5 0 0 1 11 3.5v2a.5.5 0 0 1-1 0z" />
+                    <path fill-rule="evenodd" d="M4.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H14.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708z" />
+                </svg>
+                ورود | ثبت نام
+               </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="header-middle">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-6">
+                    <div id="menu">
+                        <div>
+                            <ul class="menu">
+                                <li>
+                                    <a href="products.html">
+                                        ماشین های اداری
+                                    </a>
+                                    <div class="megadrop">
+                                        <div class="col">
+                                            <h3>پرینتر و کپی</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#"> پرینتر لیزری</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پرینتر جوهر افشان</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">دستگاه کپی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پرینتر سوزنی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پرینتر استوک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پرینتر کارت pvc</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پلاتر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> فیدر کپی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">  پرینتر عکس</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col ">
+                                            <h3>تجهیزات اداری</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">اسکنر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">اسکناس شمار</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کاغذ خرد کن</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پرفراژ چک و نمدی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">  تست اسکناس</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">اسکنر اثر انگشت</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">دستگاه حضور غیاب</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> دستگاه تصفیه هوا </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> برد هوشمند </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> ماشین تایپ </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پد امضاء دیجیتال </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>تجهیزات فروشگاهی</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">لیبل پرینتر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">فیش پرینتر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">بارکد خوان بی سیم</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">بارکد خوان با سیم</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">صندوق فروشگاهی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کشوی پول</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>ویدیو پروژکتور و پرده نمایش</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">دیتا پروژکتور</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پرده نمایش</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پایه پروژکتور</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> لامپ ویدیو پروژکتور</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>تلفن و فکس</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">فکس</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">تلفن با سیم</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">تلفن بی سیم</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">تلفن سانترال</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>تجهیزات جانبی</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">درام</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">مگنت</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">بلید  </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> تونر شارژ </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> برد فورمتر </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> غلطک پرس </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پد و پیکاپ </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> فیوزینگ </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> فیلم فیوزینگ </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">چرخ دنده پپرینتر  </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> پاور پرینتر </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> هیتر پرینتر </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="products.html">
+                                        کالای دیجیتال
+                                    </a>
+                                    <div class="megadrop">
+                                        <div class="col right">
+                                            <h3>کامپیوتر و لوازم دیجیتال</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">کامپیوتر های All-in-one</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">لپ تاپ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کامپیوتر و دستکتاپ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">لپ تاپ استوک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> مانیتور کامپیوتر </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">تین کلاینت</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> قلم نوری</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">  ماوس و کیبورد</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">  پاور کامپیوتر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> زیرکیسی</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>تجهیزات ذخیره سازی و لوازم جانبی</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">هارد دیسک اکسترنال</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">هارد دیسک اینترنال</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">حافظه SSD</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">فلش مموری</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">SD,DVD</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کیف هارد دیسک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">قالب هارد و حافظه SSD</a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>تجهیزات بازی</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">کنسول بازی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">دسته بازی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">عینک واقعیت مجازی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">فرمان ماشین بازی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">فن خنک کننده</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">هدست واقعیت مجازی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پایه هدفون</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>تجهیزات شبکه</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">دستگاه سانترال</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">سوئیچ شبکه</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کارت سانترال</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کارت شبکه</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">مودم اینترنت</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">ابزار شبکه</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>لوازم جانبی موبایل و تبلت </h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">شارژر دیواری</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">شارژر فندکی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">مبدل OTG</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پاور بانک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">ساعت هوشمند</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کیت تمیز کننده</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پایه نگهدارنده گوشی</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="products.html">
+                                        لوازم التحریر
+                                    </a>
+                                    <div class="megadrop">
+                                        <div class="col">
+                                            <h3>لوازم اداری</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">پایه و نگدارنده</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">منگنه و سوزن</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پانچ و دستگاه پرچ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">قیمت زن و رول</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"> چسب و چسب کش</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">جعبه جاکلیدی</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>نوشت افزار</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">خودکار و روان نویس</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">اتود و نوک اتود</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پاک کن و غلط گیر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">ماژیک و هایلایت</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>لوازم بایگانی</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">زونکن و کلاسور</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کاور پلاستیکی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">طلق و شیرازه</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>کاغذ</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">کاغذ A4,A3,A5</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کاغذ فتو گلاسه</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کاغذهای گلاسه</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کاغذ کوتد</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کاغذ ابریشمی</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>رول</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">رول پلاتر و کوتد</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">رول تحریر</a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="#">رول خاص</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">رول فتوگلاسه</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">مینی رول </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="products.html">
+                                        کارتریج و تونر
+                                    </a>
+                                    <div class="megadrop">
+                                        <div class="col">
+                                            <h3>کارتریج لیزری</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">اچ پی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کانن</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">برادر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">سامسونگ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">پاناسونیک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">لکسمارک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">شارپ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">توشیبا</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>کارتریج جوهر افشان</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">هد پرینتر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">اچ پی</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">کانن</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">اپسون</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">برادر</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">میوا</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>لیبل و ریبون</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">وکس</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">رزین</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">واش رزین</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">فارگو</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">لیبل کاغذ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">لیبل حرارتی</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <h3>جوهر و تونر</h3>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">وکس</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">اینتک</a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="#">اسکای</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">مای تک</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">تونر فکس</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="products.html">
+                                        دستگاه های صحافی و پرس
+                                    </a>
+                                    <div class="megadrop">
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="products.html">
+                                        وایت برد و تابلو اعلانات
+                                    </a>
+                                    <div class="megadrop">
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="products.html">
+                                        محصولات شگفت انگیز
+                                    </a>
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-6">
+                    <div id="easy-signup">
+                        <div class="text-center">
+                            <ul class="list-inline social-buttons">
+                                <li title="سبد خرید" class="submenu">
+                                    <div id="shopping-cart">
+                                        <table id="cart-content" class="u-full-width">
+                                            <thead>
+                                                <tr>
+                                                    <th>تصویر</th>
+                                                    <th>نام محصول</th>
+                                                    <th>قیمت</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                        <button class="btn btn-primary left mt-4 ml-5 u-full-width btn-sm" id="clear-cart">پاک کردن</button>
+                                    </div>
+                                    <a href="" class="easy-access"><i class="fa fa-shopping-bag"></i></a>
+                                </li>
+                                <li title="تلفن:09191234567"><a href="#" class="easy-access"><i class="fa fa-phone"></i></a></li>
+                                <li>
+                                    <a href="#" data-bs-toggle="modal" class="easy-access" title="وارد شوید" data-bs-target="#exampleModal"><i class="fa fa-user"></i></a>
+                                    <!-- Button trigger modal -->
+                                    <!-- Modal -->
+                                    <div class="modal fade active" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+                                        <div class="modal-dialog " role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                                        <!--<span aria-hidden="true"></span>-->
+                                                    </button>
+                                                    <h5 class="modal-title" id="modal-title">
+                                                        ورود یا ثبت نام
+                                                    </h5>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p> ورود به سایت</p>
+                                                    <label for="modal-email" class="form-label">ایمیل خود را وارد نمائید:</label>
+                                                    <input type="text" class="form-control input" id="modal-email" placeholder="ایمیل" />
+                                                    <input type="password" class="form-control input mt-3" id="modal-password" placeholder="رمز عبور" />
+                                                    <p id="modal-message"></p>
+                                                    <a href="forgetpassword.html" target="_self" id="forget">رمز عبور خود را فراموش کرده اید؟</a>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary btn-sm modal-but" data-bs-dismiss="modal">بستن</button>
+                                                    <button type="button" class="btn btn-primary btn-sm modal-but" id="save-changes">ذخیره تغییرات</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>            
+    </div>
+    <div class="clearfix"></div>
+    <div id="container">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-12">
+                    <div id="slideshow">
+                        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            </div>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/slider/digital.jpg" title="کالاهای دیجیتال" class="d-block w-100" alt="تجهیزات دیجیتال">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/slider/gaming.jpg" title="کنسول های بازی" class="d-block w-100" alt="تجهیزات بازی">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/slider/printer.jpg" title="ماشین های اداری" class="d-block w-100" alt="ماشین های اداری">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/slider/pencil.jpg" title="قلم های نفیس و ست مدیریتی" class="d-block w-100" alt="قلم نفیس و ست مدیریتی">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="images/slider/stationary.jpg" title="لوازم تحریر" class="d-block w-100" alt="لوازم التحریر">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div id="banner">
+                        <div class="ads">
+                            <a href="" target="_self"> ارسال سریع کالا در تهران</a>
+                            <img src="images/banners/fast delivery.jpg" alt="fast delivery" />
+
+                        </div>
+                        <div class="ads">
+                            <a href="" target="_self">تخفیف ویژه</a>
+                            <img src="images/banners/sale.jpg" alt="best sale" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       </div>
+    <div class="clearfix"></div>
+    <h1 id="category-item">خرید بر اساس دسته بندی</h1>
+    <div class="clearfix"></div>
+    <div id="category">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 category-item text-center">
+                    <a href="products.html" target="_blank" class="category-link">
+                        <div class="category-hover">
+                            <div class="category-hover-content">
+                                <i class="fa fa-plus fa-1x"></i>
+                                <span class="btn-text">مشاهده</span>
+                            </div>
+                        </div>
+                        <img src="images/theme/label.jpg" alt="label" class="img-responsive" title="لیبل و ریبون" />
+                    </a>
+                    <div class="category-caption">
+                        <h4>لیبل و ریبون </h4>
+                        <p>خرید لیبل و ریبون </p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 category-item text-center">
+                    <a href="products.html" target="_blank" class="category-link">
+                        <div class="category-hover">
+                            <div class="category-hover-content">
+                                <i class="fa fa-plus fa-1x"></i>
+                                <span class="btn-text">مشاهده</span>
+                            </div>
+                        </div>
+                        <img src="images/theme/store.jpg" alt="store" class="img-responsive" title=" تجهیزات فروشگاهی و بانکی" />
+                    </a>
+                    <div class="category-caption">
+                        <h4>تجهیزات بانکی</h4>
+                        <p>خرید تجهیزات بانکی </p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 category-item text-center">
+                    <a href="products.html" target="_blank" class="category-link">
+                        <div class="category-hover">
+                            <div class="category-hover-content">
+                                <i class="fa fa-plus fa-1x"></i>
+                                <span class="btn-text">مشاهده</span>
+                            </div>
+                        </div>
+                        <img src="images/theme/cartridge1.jpg" alt="cartridge" class="img-responsive" title="کارتریج تونر لیزری" />
+                    </a>
+                    <div class="category-caption">
+                        <h4>کارتریج تونر لیزری</h4>
+                        <p>خرید کارتریج تونر لیزری</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 category-item text-center">
+                    <a href="products.html" target="_blank" class="category-link">
+                        <div class="category-hover">
+                            <div class="category-hover-content">
+                                <i class="fa fa-plus fa-1x"></i>          
+                                <span class="btn-text">مشاهده</span>
+                            </div>
+                        </div>
+                        <img src="images/theme/press.jpg" alt="press" class="img-responsive" title="دستگاه صحافی و پرس" />
+                    </a>
+                    <div class="category-caption">
+                        <h4>دستگاه صحافی و پرس</h4>
+                        <p>خرید دستگاه صحافی و پرس </p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 category-item text-center">
+                    <a href="products.html" target="_blank" class="category-link">
+                        <div class="category-hover">
+                            <div class="category-hover-content">
+                                <i class="fa fa-plus fa-1x"></i>
+                                <span class="btn-text">مشاهده</span>
+                            </div>
+                        </div>
+                        <img src="images/theme/stationary.jpg" alt="stationary" class="img-responsive" title="لوازم تحریر " />
+                    </a>
+                    <div class="category-caption">
+                        <h4>لوازم تحریر </h4>
+                        <p>خرید لوازم تحریر  </p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 category-item text-center">
+                    <a href="products.html" target="_blank" class="category-link">
+                        <div class="category-hover">
+                            <div class="category-hover-content">
+                                <i class="fa fa-plus fa-1x"></i>
+                                <span class="btn-text">مشاهده</span>
+                            </div>
+                        </div>
+                        <img src="images/theme/cartridge.jpg" alt="cartridge" class="img-responsive" title="کارتریج جوهرافشان" />
+                    </a>
+                    <div class="category-caption">
+                        <h4>کارتریج جوهرافشان</h4>
+                        <p>خرید کارتریج جوهرافشان</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div id="printer">
+        <h3>پرینتر </h3>
+        <section class="container-fluid">
+            <!-- کروسل محصولات -->
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                <div class="carousel-inner">
+                    <!-- اسلاید ۱ -->
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/printer7.jpg" alt="پرینتر تک کاره لیزری hl برادر" title="پرینتر تک کاره لیزری hl برادر">
+                                    <h5> پرینتر تک کاره لیزری hl برادر  </h5>
+                                    <p class="price">
+                                        21,900,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="1">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/printer1.jpg" alt="پرینتر چندکاره لیزری hp مدل135w" title="پرینتر چندکاره لیزری hp مدل135w">
+                                    <h5>
+                                        پرینتر چندکاره لیزری hp مدل135w
+                                    </h5>
+                                    <p class="price">
+                                        9,400,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="2">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/printer4.jpg" alt="پرینتر چندکاره کانن" title="پرینتر چندکاره کانن">
+                                    <h5>
+                                        پرینتر چندکاره کانن
+                                    </h5>
+                                    <p class="price">7,100,000 تومان </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="3">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/printer5.jpg" alt="پرینتر چندکاره لیزری کانن" title="پرینتر چندکاره لیزری کانن">
+                                    <h5>
+                                        پرینتر چندکاره لیزری کانن
+                                    </h5>
+                                    <p class="price">
+                                        32,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="4">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/printer8.jpg" alt="...">
+                                    <h5>
+                                        پرینتر چندکاره لیزری کانن
+                                    </h5>
+                                    <p class="price">
+                                        32,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="5">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/printer9.jpg" alt="...">
+                                    <h5>
+                                        پرینتر چندکاره لیزری کانن
+                                    </h5>
+                                    <p class="price">
+                                        32,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="6">افزودن به سبد</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- اسلاید ۲ -->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer6.jpg" alt="پرینتر چندکاره لیزری hp مدل mfp4100" title="پرینتر چندکاره لیزری hp مدل mfp4100">
+                                    <h5>
+                                        پرینتر چندکاره لیزری hp مدل mfp4100
+                                    </h5>
+                                    <p class="price">
+                                        29,000,000تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="7">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer3.jpg" alt="پرینتر چندکاره لیزری hp مدل mfp4100" title="پرینتر چندکاره لیزری hp مدل mfp4100">
+                                    <h5>
+                                        پرینتر چندکاره لیزری hp مدل mfp4100
+                                    </h5>
+                                    <p class="price">
+                                        21,900,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="8">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer10.jpg" alt="پرینتر لیزری رنگی اچ پی مدل LaserJet Pro CP1025nw" title="پرینتر لیزری رنگی اچ پی مدل LaserJet Pro CP1025nw">
+                                    <h5>
+                                        پرینتر لیزری رنگی اچ پی مدل LaserJet Pro CP1025nw
+                                    </h5>
+                                    <p class="price">
+                                        ۵۱,۸۰۰,۰۰۰  تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="9">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer11.jpg" alt="پرینتر چندکاره جوهر افشان کانن" title="پرینتر چندکاره جوهر افشان کانن">
+                                    <h5>
+                                        پرینتر چندکاره جوهر افشان کانن
+                                    </h5>
+                                    <p class="price">
+                                        7,100,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="10">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer12.jpg" alt="پرینتر لیزری اچ پی مدل P1102W" title="پرینتر لیزری اچ پی مدل P1102W">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل P1102W
+                                    </h5>
+                                    <p class="price">
+                                        ۳۹,۹۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="11">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer13.jpg" alt="پرینتر لیزری اچ پی مدل LaserJet P2035" title="پرینتر لیزری اچ پی مدل LaserJet P2035">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل LaserJet P2035
+                                    </h5>
+                                    <p class="price">
+                                        ۸۹,۰۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="12">افزودن به سبد</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- اسلاید ۳ -->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer14.jpg" alt="پرینتر لیزری اچ پی مدل LaserJet P1102" title="پرینتر لیزری اچ پی مدل LaserJet P1102">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل LaserJet P1102
+                                    </h5>
+                                    <p class="price">
+                                        ۳۴,۰۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="13">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer15.jpg" alt="پرینتر لیزری اچ پی مدل LaserJet Pro M203dw" title="پرینتر لیزری اچ پی مدل LaserJet Pro M203dw">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل LaserJet Pro M203dw
+                                    </h5>
+                                    <p class="price">
+                                        ۳۳,۰۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="14">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer16.jpg" alt="پرینتر لیزری اچ پی مدل LaserJet Pro M15a" title="پرینتر لیزری اچ پی مدل LaserJet Pro M15a">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل LaserJet Pro M15a
+                                    </h5>
+                                    <p class="price">
+                                        ۱۴,۷۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="15">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer17.jpg" alt="پرینتر لیزری اچ پی مدل LaserJet Pro M15w" title="پرینتر لیزری اچ پی مدل LaserJet Pro M15w">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل LaserJet Pro M15w
+                                    </h5>
+                                    <p class="price">
+                                        ۱۶,۳۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="16">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer18.jpg" alt="پرینتر لیزری کانن مدل Canon i-SENSYS LBP2900" title="پرینتر لیزری کانن مدل Canon i-SENSYS LBP2900">
+                                    <h5>
+                                        پرینتر لیزری کانن مدل Canon i-SENSYS LBP2900
+                                    </h5>
+                                    <p class="price">
+                                        ۲۱,۵۰۰,۰۰۰ تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="17">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/printer19.jpg" alt="پرینتر لیزری اچ پی مدل LaserJet Pro M15a" title="پرینتر لیزری اچ پی مدل LaserJet Pro M15a">
+                                    <h5>
+                                        پرینتر لیزری اچ پی مدل LaserJet Pro M15a
+                                    </h5>
+                                    <p class="price">
+                                        ۱۴,۷۰۰,۰۰۰  تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="18">افزودن به سبد</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                
+                </div>
+                <button class="carousel-control-prev carousel-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon carousel-pre-icon"></span>
+                </button>
+                <button class="carousel-control-next carousel-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon carousel-nex-icon"></span>
+                </button>
+            </div>
+        </section>    
+    </div>
+    <div class="clearfix"></div>
+    <div id="copy">
+        <h3>دستگاه کپی</h3>
+        <section class="container-fluid">
+            <div id="productCarousel1" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                <!-- اسلایدها -->
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/copy1.jpg" alt="دستگاه کپی چندکاره رنگی شارپ مدل BP-30C25" title="دستگاه کپی چندکاره رنگی شارپ مدل BP-30C25">
+                                    <h5>
+                                        دستگاه کپی چندکاره رنگی شارپ مدل BP-30C25
+                                    </h5>
+                                    <p class="price">
+                                        288,000,000 تومان تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="19">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/copy2.jpg" alt=" دستگاه کپی ریکو مدل IM2702" title=" دستگاه کپی ریکو مدل IM2702">
+                                    <h5>
+                                        دستگاه کپی ریکو مدل IM2702
+                                    </h5>
+                                    <p class="price">
+                                        165,000,000  تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="20">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/copy3.jpg" alt="دستگاه کپی استوک و چندکاره کونیکا مدل bizhub C452" title="دستگاه کپی استوک و چندکاره کونیکا مدل bizhub C452">
+                                    <h5>
+                                        دستگاه کپی استوک و چندکاره کونیکا مدل bizhub C452
+                                    </h5>
+                                    <p class="price">135,000,000 تومان</p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="21">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/copy4.jpg" alt="دستگاه کپی چندکاره شارپ مدل BP-10C20" title="دستگاه کپی چندکاره شارپ مدل BP-10C20">
+                                    <h5>
+                                        دستگاه کپی چندکاره شارپ مدل BP-10C20
+                                    </h5>
+                                    <p class="price">
+                                        215,000,000  تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="22">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/copy5.jpg" alt="دستگاه کپی شارپ مدل AR-7024DN" title="دستگاه کپی شارپ مدل AR-7024DN">
+                                    <h5>
+                                        دستگاه کپی شارپ مدل AR-7024DN
+                                    </h5>
+                                    <p class="price">
+                                        260,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="23">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                                <div class="product-box">
+                                    <img src="images/products/copy6.jpg" alt="دستگاه کپی کانن مدل imageRUNNER 2425i" title="دستگاه کپی کانن مدل imageRUNNER 2425i">
+                                    <h5>
+                                        دستگاه کپی کانن مدل imageRUNNER 2425i
+                                    </h5>
+                                    <p class="price">
+                                        152,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="24">افزودن به سبد</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/copy7.jpg" alt="دستگاه کپی توشیبا مدل e-STUDIO 2329A" title="دستگاه کپی توشیبا مدل e-STUDIO 2329A">
+                                    <h5>
+                                        دستگاه کپی توشیبا مدل e-STUDIO 2329A
+                                    </h5>
+                                    <p class="price">
+                                        152,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="25">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/copy8.jpg" alt=" دستگاه کپی چندکاره شارپ مدل BP-20M22"  
+                                         title=" دستگاه کپی چندکاره شارپ مدل BP-20M22">
+                                    <h5>
+                                        دستگاه کپی چندکاره شارپ مدل BP-20M22
+                                    </h5>
+                                    <p class="price">
+                                        190,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="26">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/copy9.jpg" alt="دستگاه کپی چندکاره شارپ مدل BP-50M55" title="دستگاه کپی چندکاره شارپ مدل BP-50M55">
+                                    <h5>
+                                        دستگاه کپی چندکاره شارپ مدل BP-50M55
+                                    </h5>
+                                    <p class="price">
+                                        690,000,000  تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="27">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/copy10.jpg" alt="دستگاه کپی کانن مدل imageRUNNER 2224N" title="دستگاه کپی کانن مدل imageRUNNER 2224N">
+                                    <h5>
+                                        دستگاه کپی کانن مدل imageRUNNER 2224N
+                                    </h5>
+                                    <p class="price">
+                                        95,500,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="28">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                               <img src="images/products/copy11.jpg" alt="دستگاه کپی کانن مدل 2206" title="دستگاه کپی کانن مدل 2206"/>
+                                    <h5>
+                                        دستگاه کپی کانن مدل 2206
+                                    </h5>
+                                    <p class="price">
+                                        75,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="29">افزودن به سبد</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-2 col-6">
+                                <div class="product-box">
+                                    <img src="images/products/copy12.jpg" alt="دستگاه کپی کانن مدل imageRUNNER 2425" title="دستگاه کپی کانن مدل imageRUNNER 2425">
+                                    <h5>
+                                        دستگاه کپی کانن مدل imageRUNNER 2425
+                                    </h5>
+                                    <p class="price">
+                                        96,000,000 تومان
+                                    </p>
+                                    <button class="btn btn-primary w-100 add-to-cart" data-id="30">افزودن به سبد</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev carousel-prev" type="button" data-bs-target="#productCarousel1" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon carousel-pre-icon"></span>
+                </button>
+                <button class="carousel-control-next carousel-next" type="button" data-bs-target="#productCarousel1" data-bs-slide="next">
+                    <span class="carousel-control-next-icon carousel-nex-icon"></span>
+                </button>
+            </div>
+        </section>
+    </div>
+    <div class="clearfix"></div>
+        <aside class="clients">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-4 col-md-2 col-lg-2 col-4">
+                        <a href="#">
+                            <img src="images/logo/ricoh-logo.jpg" alt="ricoh-logo" class="img-responsive">
+                        </a>
+                    </div>
+                    <div class="col-sm-4 col-md-2 col-lg-2 col-4">
+                        <a href="#">
+                            <img src="images/logo/epson-logo.jpg" alt="epson-logo" class="img-responsive">
+                        </a>
+                    </div>
+                    <div class="col-sm-4 col-md-2 col-lg-2 col-4">
+                        <a href="#">
+                            <img src="images/logo/sharp-logo.jpg" alt="sharp-logo" class="img-responsive">
+                        </a>
+                    </div>
+                    <div class="col-sm-4 col-md-2 col-lg-2 col-4">
+                        <a href="#">
+                            <img src="images/logo/hp-logo.jpg" alt="hp-logo" class="img-responsive">
+                        </a>
+                    </div>
+                    <div class="col-sm-4 col-md-2 col-lg-2 col-4">
+                        <a href="#">
+                            <img src="images/logo/canon-logo.jpg" alt="canon-logo" class="img-responsive">
+                        </a>
+                    </div>
+                    <div class="col-sm-4 col-md-2 col-lg-2 col-4">
+                        <a href="#">
+                            <img src="images/logo/brother-logo.jpg" alt="brother-logo" class="img-responsive">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside> 
+    <div class="clearfix"></div>
+    <div id="social">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4 col-5">
+                    <ul class="list-inline social-buttons">
+                        <li><a href="#" title="whatsapp"><i class="fa fa-whatsapp"></i></a></li>
+                        <li><a href="#" title="instagram"><i class="fa fa-instagram"></i></a></li>
+                        <li><a href="#" title="facebook"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#" title="linkedin"><i class="fa fa-linkedin"></i></a></li>
+                        <li><a href="#" title="telegram"><i class="fa fa-send"></i></a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-7">
+                    <form action="#" id="submit-form" class="d-flex" novalidate="true" _lpchecked="1">
+                        <input class="form-control" name="email" type="text" id="email-input" placeholder="جهت عضویت در خبرنامه ایمیل خود را وارد نمایید">
+                        <button class="btn btn-primary" type="submit" id="submit-btn">ارسال </button>
+                        <p class="mchimp-errmessage" style="display: none;"></p>
+                        <p class="mchimp-sucmessage" style="display: none;"></p>
+                    </form>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cursor" viewBox="0 0 16 16">
+                            <path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103zM2.25 8.184l3.897 1.67a.5.5 0 0 1 .262.263l1.67 3.897L12.743 3.52z" />
+                        </svg>
+                        عضویت در خبرنامه
+                    </p>
+                    <p> اطلاع از آخرین اطلاعیه ها</p>
+                </div>
+            </div>
+        </div>    
+    </div>
+    <div class="clearfix"></div>
+    <footer>
+        <div id="footer">
+            <div class="container-fluid">
+                <div class="row text-center">
+                    <div class="col-lg-3 col-md-3 col-sm-6 col-6">
+                        <h3 class="f-title f_600 f_size_18">درباره ما</h3>
+                        <p id="about">
+                            مجموعه اداری آریا فعالیت خود را از سال 90 در راستای کاهش قیمت های کاذب بازار ماشین های اداری آغاز نموده است.
+                            در این مسیر به عرضه مستقیم اجناس پرداخته است. امید داریم در این راستا با رهنمون های شما مشتریان گرامی بتوانیم بهترین خدمات را با کمترین قیمت در حداقل زمان ممکن ارائه نمائیم.
+                        </p>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6 col-6">
+                        <h3 class="f-title f_600 f_size_18">ارتباط با ما</h3>
+                        <p id="contact-footer">  آدرس : کرج - خیابان محمودیان - پاساژ آبان - طبقه اول <br /> واحد 2 - فروشگاه ماشین های اداری آریا</p>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-4 col-4">
+                        <h3 class="f-title f_600 f_size_18">دسترسی سریع</h3>
+                        <ul class="list-unstyled f_list">
+                            <li><a href="#" target="_blank">شرایط و قوانین</a></li>
+                            <li><a href="#" target="_blank">ارجاع و تعویض کالا</a></li>
+                            <li><a href="#" target="_blank"> کارتریج و نحوه نگهداری</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-4 col-4">
+                        <h3 class="f-title f_600 f_size_18"> راهنما</h3>
+                        <ul class="list-unstyled f_list">
+                            <li><a href="#" target="_blank">درباره ما</a></li>
+                            <li><a href="contact.html" target="_blank">تماس با ما</a></li>
+                            <li><a href="#" target="_blank">راهنمای خرید</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-4 col-4">
+                        <h3 class="f-title f_600 t_color f_size_18"> نماد اعتماد</h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="clearfix"></div>
+    <div id="footer-bottom">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-lg-12 col-sm-12 text-center">
+                    <p>Copyright © 2025  edariaria.ir | Web design : Zeinab Abidi</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <!-- ===== WhatsApp Floating Button ===== -->
+    <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
+    <a id="whatsappFloat" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fa fa-brands fa-whatsapp" style="font-size:24px;"></i>
+        <!--اختیاری: نشانگر تعداد پیام/پشتیبان-->
+        <!--<span class="wa-badge">در دسترس</span>-->
+    </a>
+    <script>
+        (function () {
+            const phoneNumber = "9891212345678";
+            const defaultMessage = ".سلام، درباره محصول شما چند سوال دارم، لطفا راهنمایی کنید";
+
+            // تابع برای url-encode پیام
+            function encodeText(t) {
+                return encodeURIComponent(t);
+            }
+
+            // ساخت لینک نهایی مناسب برای همه دستگاه‌ها
+            const encodedMessage = encodeText(defaultMessage);
+            const href = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+
+            const el = document.getElementById('whatsappFloat');
+            el.setAttribute('href', href);
+
+            // اگر خواستی روی کلیک اتفاقی خاص بیفته
+            el.addEventListener('click', function () {
+                // console.log('WhatsApp clicked');
+            });
+        })();
+    </script>
+    <!-- ===== End WhatsApp Floating Button ===== -->
+</body>
+</html>
