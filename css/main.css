@@ -1391,14 +1391,12 @@ footer #footer #contact-footer {
         margin-right: 5px;
         min-width:80px;
         height:30px;
-        border:2px solid red;
     }
     #top-header #logo {
         width:133px;
         height: auto;
         margin-left:0px;
         margin-top:1px;
-        border:2px solid #000;
     }
     #top-header .header-seperator {
        display:none;
